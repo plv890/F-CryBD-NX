@@ -1,1 +1,1 @@
-Screenshots go here. Suggested names, as in F-Cry4-NX: 01-main-menu.jpg, 02-....jpg (1280x720).
+Screenshots of the port (1280x720).

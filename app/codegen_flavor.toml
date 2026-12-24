@@ -1,0 +1,180 @@
+# optimised codegen: written by tools\codegen.ps1 -Flavor optimised from perf_overrides.toml.
+# Code generation options for speed: the "optimised codegen" flavour.
+#
+# `tools\codegen.ps1 -Flavor optimised` copies this file to codegen_flavor.toml, which fc3_manifest.toml includes.
+# `-Flavor classic` (the default, and what every build so far used) writes an empty one. These are build-time
+# options, so they come as an A/B pair of NROs (docs/enhancements.md, "Build-time").
+#
+# WHAT THIS IS FOR: these options only change how the translated C++ is written, so the compiler can keep guest
+# state in host registers instead of reloading and storing it around every instruction. The guest-visible result is
+# the same. They matter a lot on the Switch: the A57 has a 48 KB instruction cache and a small TLB, and every
+# `ctx.r14` load and store is a memory access the recompiled code would not have needed.
+#
+# NOT YET ENABLED, and why: they are all safe only after the guest's own code has been audited for the things they
+# assume (the reads-before-writes sweep, the ctx.lr readers, the setjmp path). Far Cry 3 has not booted yet, so none
+# of that has been done for it. Turning them on before the game runs correctly would make a broken port harder to
+# diagnose. The list below is the set inherited from the other ports, kept ready.
+#
+#   cr_as_local / ctr_as_local / xer_as_local / reserved_as_local
+#       cr0-cr7, the count register, the fixed-point exception register and the lwarx reservation become C++
+#       locals instead of fields of the context struct. UnleashedRecomp-NX and MarathonRecomp-NX ship the same set.
+#   skip_msr
+#       No mfmsr/mtmsrd fences, no ctx.msr stores and no global lock around the guest atomic sequences. A stwcx. is
+#       already a compare-and-swap. masseffect-nx measured skip_msr + reserved_as_local at -3.4 % total CPU.
+#   dform_disp_split
+#       D-form loads and stores as base + zext(reg) + disp. Differs only when reg + disp crosses 2^32, which is a
+#       guest fault either way.
+#   fctiwz_inline
+#       fctiwz as fcvtzs plus a NaN select.
+#   non_volatile_as_local
+#       r14-r31, f14-f31 and v14-v31/v64-v127 become C++ locals, so the __savegprlr/__restgprlr helper calls and the
+#       guest-stack traffic for those registers disappear. This was the single largest codegen win in the other
+#       ports (SASRT: 669,839 ctx.r14-r31 uses down to 1,586; 158,515 ctx.lr stores down to 0).
+#   elide_lr_stores
+#       Drops `ctx.lr = <return address>` before every call. Requires a tools\read_before_write.py sweep first:
+#       anything that reads a register its caller left behind breaks.
+#   fp_moves_modeless
+#       lfd/stfd, stfiwx, fmr, fabs, fnabs and fneg only move bits, so they no longer switch the FPU's flush mode.
+#       On the A57 every switch is an `msr fpcr`; in one profile of another port, 20-26 % of a thread's samples sat
+#       right after one.
+#   non_argument_as_local
+#       r0, r2, r11, r12, f0 and v32-v63 as locals (MSVC uses r11/r12/f0 as scratch everywhere).
+#   non_argument_as_local_keep
+#       The addresses that must keep them in ctx: the __save*/__rest* helpers (kept automatically by name), the
+#       MSVC EH/SEH funclets (share_registers automatically via .pdata), the stack probe and functions that read
+#       a scratch register at entry or after an indirect call. FILLED 2026-11-19 (C4) from
+#       tools/non_argument_audit.py on THIS XEX (media 003B8D49 / version 0.0.0.4, code shifted vs upstream
+#       0.0.0.2 - the addresses in the audit docstring do not exist here); see work/ring-split-20261119/C4-REPORT.md.
+#       tools/direct_calls.py treats every 8xxxxxxx address in this file as hooked: calls to/from them stay weak
+#       sub_X (correct, but not inlinable) - a stale entry costs inlining, it does not corrupt calls.
+#
+# Post-codegen steps that come with this flavour (tools\codegen.ps1): tools\pch_no_volatile.py (guest memory without
+# volatile; masseffect-nx: +15-20 % fps) and tools\direct_calls.py (calls between unhooked functions become direct
+# calls, so GCC can inline them across files with LTO).
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+non_volatile_as_local = true
+elide_lr_stores = true
+fp_moves_modeless = true
+non_argument_as_local = true
+# Blood Dragon keep-list (2026-12-24): every function that non_argument_audit.py --noreturn=836582A0,83654130 lists on the classic code of
+# THIS XEX (logs/nonarg-audit0.txt), except the __save*/__rest* helpers (kept by name) and the SEH funclets (share_registers by .pdata).
+# Both sides of each RET are kept, also the ~80 fatal-path ones around sub_83653560: 1 line each, no measurable cost.
+non_argument_as_local_keep = [
+  0x82859898,  # RET
+  0x8289C480,  # RET
+  0x829F38E0,  # RET callee
+  0x829F3950,  # RET
+  0x82C91D48,  # RET
+  0x82CE4A70,  # RET
+  0x82D98E00,  # RET
+  0x82E33C40,  # RET
+  0x82E38B88,  # RET
+  0x82E69A78,  # RET
+  0x82E69C58,  # RET
+  0x82E6B2E0,  # RET
+  0x82E70D38,  # RET
+  0x82ED5A50,  # RET
+  0x82F43A60,  # RET
+  0x82F4C8C8,  # RET
+  0x83025070,  # RET
+  0x830D04A0,  # RET
+  0x831D1AB8,  # RET
+  0x83489990,  # RET
+  0x83653560,  # RET callee
+  0x83653598,  # RET callee
+  0x836535D0,  # RET callee
+  0x83656574,  # ENTRY
+  0x8366B648,  # RET
+  0x8366B710,  # RET callee
+  0x8370DEC8,  # ENTRY
+  0x8370E3B0,  # ENTRY
+  0x8370FB78,  # ENTRY
+  0x8370FFC8,  # ENTRY
+  0x83710338,  # ENTRY
+  0x83710740,  # ENTRY
+  0x8388EEA8,  # RET callee
+  0x83893D60,  # RET callee
+  0x839280C8,  # RET callee
+  0x8393D048,  # ENTRY
+  0x8393D548,  # ENTRY
+  0x8393DE80,  # RET
+  0x839423C8,  # RET
+  0x83943878,  # RET
+  0x83944CA8,  # ENTRY
+  0x839454C0,  # RET callee
+  0x839460E8,  # ENTRY
+  0x83946DC0,  # ENTRY
+  0x83947250,  # ENTRY
+  0x83947738,  # RET
+  0x8395E828,  # ENTRY
+  0x83960C40,  # RET callee
+  0x83960ED8,  # ENTRY
+  0x83961028,  # ENTRY
+  0x839BD8C0,  # RET
+  0x839BD960,  # RET
+  0x839BDAA8,  # RET
+  0x83C08350,  # RET
+  0x83C096E8,  # RET
+  0x83C09B30,  # RET
+  0x83C09EC0,  # RET
+  0x83C09F50,  # RET
+  0x83C0A140,  # RET
+  0x83C0A330,  # RET
+  0x83C0A6A8,  # RET
+  0x83C0C328,  # RET
+  0x83C0C3D0,  # RET
+  0x83C0C890,  # RET
+  0x83C0CAB0,  # RET
+  0x83C0CCA0,  # RET
+  0x83C0CEA8,  # RET
+  0x83C112E0,  # RET
+  0x83C115E8,  # RET
+  0x83C12780,  # RET
+  0x83C12BA8,  # RET
+  0x83C12DA0,  # RET
+  0x83C16748,  # RET
+  0x83C18060,  # RET
+  0x83C18380,  # RET
+  0x83C37B88,  # RET
+  0x83C37C90,  # RET
+  0x83C37D30,  # RET
+  0x83C38B28,  # RET
+  0x83C39BC8,  # RET
+  0x83C4ECC0,  # RET
+  0x83C4F238,  # RET
+  0x83C4F430,  # RET
+  0x83C4F628,  # RET
+  0x83C597D8,  # RET
+  0x83C5A648,  # RET
+  0x83C5A6E8,  # RET
+  0x83C5AEB8,  # RET
+  0x83C5FB98,  # RET
+  0x83C5FC38,  # RET
+  0x83C622C8,  # RET
+  0x83C62318,  # RET
+  0x83C62368,  # RET
+  0x83C6C720,  # RET
+  0x83C6DF80,  # RET
+  0x83C6E0E8,  # RET
+  0x83C6E590,  # RET
+  0x83C6E6D8,  # RET
+  0x83C6E838,  # RET
+  0x83C6E928,  # RET
+  0x83C6F580,  # RET
+  0x83C723C0,  # RET
+  0x83C8AB78,  # RET
+  0x83C8B2F0,  # RET
+  0x83C91348,  # RET
+  0x83C91D20,  # RET
+  0x83C977D0,  # RET
+  0x83CA3690,  # RET
+  0x83CA9AB8,  # RET
+  0x83CAB4D0,  # RET
+  0x83CC0E38,  # RET
+]

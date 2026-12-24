@@ -1,0 +1,541 @@
+# Far Cry 3: Blood Dragon (584113BF / 1F79727E v0.0.0.2) - analysis corrections for the code generator.
+#
+# First set, 2026-12-23: Far Cry 3's entries (app/fc3-reference/overrides.toml, FC3 v0.0.0.4) moved to this image by
+# scripts/map-addresses.py + scripts/port-overrides.py. Only matches of 24 masked instruction words were taken (one hit
+# in the image, or the one hit with the shift of its neighbours), and every address follows an unconditional terminator
+# or padding (work/scripts/check_ported.py). "[base X]" is the Far Cry 3 address; the evidence after it is Far Cry 3's.
+# Entries without such a match were dropped; pointer_fixpoint.py finds this image's own.
+
+# Masked byte match of FC3's routines, 64 words, one hit each (work/image/match-1.txt).
+setjmp_address = 0x8365BA30
+longjmp_address = 0x8365BD00
+
+[functions]
+"0x83438300" = { end = 0x8343834C }  # comparator, pointer at 0x83453630; its tail 0x83438320 had been taken for a function of its own (branch back to 0x83438318)
+"0x838A3188" = { }  # comparator (subfc/subfe), built at 0x838A2FF8
+"0x838AD660" = { }  # comparator (subfc/subfe), built at 0x838AD9B0 (+2 more)
+"0x82349BA0" = { }  # 4 instructions, whole gap, ends in bctr (static_gaps.py)
+"0x82395E68" = { }  # 8 instructions, pointer or built at 0x82005538 (static_gaps.py)
+"0x823968C8" = { }  # 8 instructions, pointer or built at 0x820055a8 (static_gaps.py)
+"0x823972A0" = { }  # 8 instructions, pointer or built at 0x820055e4 (static_gaps.py)
+"0x823A08C0" = { }  # 8 instructions, pointer or built at 0x82005f4c (static_gaps.py)
+"0x823A08E0" = { }  # 8 instructions, pointer or built at 0x82005f6c (static_gaps.py)
+"0x823A0900" = { }  # 8 instructions, pointer or built at 0x82005f8c (static_gaps.py)
+"0x823B18B0" = { }  # 3 instructions, pointer or built at 0x82007aec (static_gaps.py)
+"0x824103C0" = { }  # 1 instructions, pointer or built at 0x8200d75c (+2 more) (static_gaps.py)
+"0x824106B0" = { }  # 4 instructions, pointer or built at 0x8200dd14 (static_gaps.py)
+"0x82419870" = { }  # 4 instructions, pointer or built at 0x8200d7b4 (+4 more) (static_gaps.py)
+"0x82419880" = { }  # 4 instructions, pointer or built at 0x8200d794 (+3 more) (static_gaps.py)
+"0x82419890" = { }  # 4 instructions, pointer or built at 0x8200d7b0 (+4 more) (static_gaps.py)
+"0x824198B0" = { }  # 4 instructions, pointer or built at 0x8200d7ac (+4 more) (static_gaps.py)
+"0x824198C0" = { }  # 4 instructions, pointer or built at 0x8200d78c (+3 more) (static_gaps.py)
+"0x824198D0" = { }  # 4 instructions, pointer or built at 0x8200d7a8 (+4 more) (static_gaps.py)
+"0x824198E0" = { }  # 4 instructions, pointer or built at 0x8200d788 (+6 more) (static_gaps.py)
+"0x824198F0" = { }  # 4 instructions, pointer or built at 0x8200d7a4 (+4 more) (static_gaps.py)
+"0x82419900" = { }  # 4 instructions, pointer or built at 0x8200d7a0 (+4 more) (static_gaps.py)
+"0x82419910" = { }  # 4 instructions, pointer or built at 0x8200d79c (+4 more) (static_gaps.py)
+"0x82419920" = { }  # 4 instructions, pointer or built at 0x8200d7cc (+4 more) (static_gaps.py)
+"0x82419930" = { }  # 4 instructions, pointer or built at 0x8200d7c8 (+4 more) (static_gaps.py)
+"0x82419940" = { }  # 4 instructions, pointer or built at 0x8200d7c4 (+4 more) (static_gaps.py)
+"0x82419950" = { }  # 5 instructions, pointer or built at 0x8200e9a4 (+2 more) (static_gaps.py)
+"0x8245E9A8" = { }  # 1 instructions, pointer or built at 0x82013574 (static_gaps.py)
+"0x824608F0" = { }  # 2 instructions, pointer or built at 0x82013918 (static_gaps.py)
+"0x824C7CE0" = { }  # 18 instructions, pointer or built at 0x820193d8 (static_gaps.py)
+"0x824D5218" = { }  # 4 instructions, pointer or built at 0x8201940c (static_gaps.py)
+"0x824EFD10" = { }  # 8 instructions, pointer or built at 0x82020bc4 (static_gaps.py)
+"0x824F1CA0" = { }  # 4 instructions, pointer or built at 0x8201ea34 (static_gaps.py)
+"0x824F22A0" = { }  # 9 instructions, pointer or built at 0x8201fd64 (static_gaps.py)
+"0x82580C50" = { }  # 18 instructions, pointer or built at 0x8200c760 (+1 more) (static_gaps.py)
+"0x825B9D30" = { }  # 4 instructions, pointer or built at 0x825c800c (static_gaps.py)
+"0x8260A448" = { }  # 1 instructions, pointer or built at 0x820356f4 (static_gaps.py)
+"0x8261B480" = { }  # 18 instructions, pointer or built at 0x820342c0 (static_gaps.py)
+"0x826335E8" = { }  # 8 instructions, pointer or built at 0x82039040 (static_gaps.py)
+"0x8265CD08" = { }  # 8 instructions, pointer or built at 0x8203df00 (static_gaps.py)
+"0x82712DA8" = { }  # 1 instructions, pointer or built at 0x820507e4 (static_gaps.py)
+"0x827906A8" = { }  # 3 instructions, pointer or built at 0x82057ba8 (static_gaps.py)
+"0x82794378" = { }  # 18 instructions, pointer or built at 0x82057b98 (static_gaps.py)
+"0x827F1180" = { }  # 1 instructions, pointer or built at 0x82061f04 (static_gaps.py)
+"0x827FDD30" = { }  # 6 instructions, pointer or built at 0x82814d80 (static_gaps.py)
+"0x82853440" = { }  # 4 instructions, pointer or built at 0x82067388 (static_gaps.py)
+"0x82899F28" = { }  # 4 instructions, pointer or built at 0x8206c378 (+2 more) (static_gaps.py)
+"0x828E3A30" = { }  # 2 instructions, pointer or built at 0x8206fd68 (static_gaps.py)
+"0x828E56C0" = { }  # 6 instructions, pointer or built at 0x820700f0 (static_gaps.py)
+"0x828F7F30" = { }  # 3 instructions, pointer or built at 0x820708ec (static_gaps.py)
+"0x82930B60" = { }  # 5 instructions, pointer or built at 0x82073cec (static_gaps.py)
+"0x82957570" = { }  # 4 instructions, pointer or built at 0x8296db70 (static_gaps.py)
+"0x82957580" = { }  # 4 instructions, pointer or built at 0x8296dcbc (static_gaps.py)
+"0x82957590" = { }  # 4 instructions, pointer or built at 0x8296b708 (+2 more) (static_gaps.py)
+"0x829575A0" = { }  # 4 instructions, pointer or built at 0x82972880 (static_gaps.py)
+"0x829575B0" = { }  # 4 instructions, pointer or built at 0x8296dd18 (static_gaps.py)
+"0x829575C0" = { }  # 4 instructions, pointer or built at 0x82967d00 (static_gaps.py)
+"0x829575D0" = { }  # 4 instructions, pointer or built at 0x8296b7b8 (+2 more) (static_gaps.py)
+"0x829575E0" = { }  # 4 instructions, pointer or built at 0x829728a8 (static_gaps.py)
+"0x829575F0" = { }  # 4 instructions, pointer or built at 0x82967ba0 (static_gaps.py)
+"0x82957600" = { }  # 4 instructions, pointer or built at 0x8296da24 (static_gaps.py)
+"0x82957620" = { }  # 4 instructions, pointer or built at 0x82967d58 (static_gaps.py)
+"0x82957630" = { }  # 4 instructions, pointer or built at 0x82971768 (+1 more) (static_gaps.py)
+"0x82957640" = { }  # 4 instructions, pointer or built at 0x82967bf8 (static_gaps.py)
+"0x82957650" = { }  # 4 instructions, pointer or built at 0x8296da54 (static_gaps.py)
+"0x829A7078" = { }  # 18 instructions, pointer or built at 0x82079d88 (static_gaps.py)
+"0x829B1E28" = { }  # 8 instructions, pointer or built at 0x8207aba4 (static_gaps.py)
+"0x829B1E48" = { }  # 5 instructions, pointer or built at 0x8207abf0 (+1 more) (static_gaps.py)
+"0x829B1EA0" = { }  # 8 instructions, pointer or built at 0x8207ac04 (static_gaps.py)
+"0x829B1EC0" = { }  # 8 instructions, pointer or built at 0x8207ac30 (static_gaps.py)
+"0x829B1EE0" = { }  # 8 instructions, pointer or built at 0x8207ac34 (static_gaps.py)
+"0x829B1F00" = { }  # 5 instructions, pointer or built at 0x8207ac50 (+1 more) (static_gaps.py)
+"0x829B1F58" = { }  # 8 instructions, pointer or built at 0x8207ac64 (static_gaps.py)
+"0x829B1F78" = { }  # 8 instructions, pointer or built at 0x8207ac90 (static_gaps.py)
+"0x829B1F98" = { }  # 8 instructions, pointer or built at 0x8207ac94 (static_gaps.py)
+"0x829B1FB8" = { }  # 5 instructions, pointer or built at 0x8207acb0 (+4 more) (static_gaps.py)
+"0x829B2000" = { }  # 8 instructions, pointer or built at 0x8207acc4 (static_gaps.py)
+"0x829B2020" = { }  # 8 instructions, pointer or built at 0x8207acf0 (static_gaps.py)
+"0x829B2040" = { }  # 8 instructions, pointer or built at 0x8207acf4 (static_gaps.py)
+"0x829B2060" = { }  # 8 instructions, pointer or built at 0x8207ad20 (static_gaps.py)
+"0x829B2080" = { }  # 8 instructions, pointer or built at 0x8207ad24 (static_gaps.py)
+"0x829B20A0" = { }  # 8 instructions, pointer or built at 0x8207ad50 (static_gaps.py)
+"0x829B8B48" = { }  # 8 instructions, pointer or built at 0x8207b510 (static_gaps.py)
+"0x829B8B68" = { }  # 3 instructions, pointer or built at 0x8207b528 (static_gaps.py)
+"0x829DDE40" = { }  # 1 instructions, pointer or built at 0x8207cefc (static_gaps.py)
+"0x82A1E4E0" = { }  # 4 instructions, pointer or built at 0x820803c0 (static_gaps.py)
+"0x82A312D8" = { }  # 4 instructions, pointer or built at 0x82967ca8 (+1 more) (static_gaps.py)
+"0x82A777C8" = { }  # 12 instructions, pointer or built at 0x82067410 (static_gaps.py)
+"0x82A9F418" = { }  # 4 instructions, pointer or built at 0x8296da84 (+1 more) (static_gaps.py)
+"0x82AF0DF8" = { }  # 12 instructions, pointer or built at 0x8208d45c (static_gaps.py)
+"0x82AF8D28" = { }  # 18 instructions, pointer or built at 0x8208d378 (static_gaps.py)
+"0x82B12828" = { }  # 9 instructions, pointer or built at 0x82b1498c (static_gaps.py)
+"0x82B27E78" = { }  # 2 instructions, pointer or built at 0x82091e10 (static_gaps.py)
+"0x82B4EAD8" = { }  # 4 instructions, pointer or built at 0x82094038 (+3 more) (static_gaps.py)
+"0x82BAD6D8" = { }  # 3 instructions, pointer or built at 0x82097e4c (static_gaps.py)
+"0x82BBBE88" = { }  # 4 instructions, pointer or built at 0x82bd64a0 (static_gaps.py)
+"0x82BBBE98" = { }  # 4 instructions, pointer or built at 0x8296dab4 (+2 more) (static_gaps.py)
+"0x82BBBEA8" = { }  # 2 instructions, pointer or built at 0x82099228 (static_gaps.py)
+"0x82BBBEC0" = { }  # 4 instructions, pointer or built at 0x82970e9c (+1 more) (static_gaps.py)
+"0x82BBBED0" = { }  # 4 instructions, pointer or built at 0x82968190 (+1 more) (static_gaps.py)
+"0x82BBBEE0" = { }  # 4 instructions, pointer or built at 0x82bd64f8 (static_gaps.py)
+"0x82BDC768" = { }  # 4 instructions, pointer or built at 0x8296dc00 (+1 more) (static_gaps.py)
+"0x82BDC778" = { }  # 4 instructions, pointer or built at 0x8296dcf8 (+1 more) (static_gaps.py)
+"0x82BDC788" = { }  # 4 instructions, pointer or built at 0x82967e08 (+3 more) (static_gaps.py)
+"0x82BDC798" = { }  # 4 instructions, pointer or built at 0x82967e60 (+1 more) (static_gaps.py)
+"0x82BDC7A8" = { }  # 4 instructions, pointer or built at 0x829681e8 (+1 more) (static_gaps.py)
+"0x82BDC7B8" = { }  # 4 instructions, pointer or built at 0x82967af4 (+1 more) (static_gaps.py)
+"0x82BDC7C8" = { }  # 4 instructions, pointer or built at 0x82bfbb70 (+1 more) (static_gaps.py)
+"0x82BDC7D8" = { }  # 4 instructions, pointer or built at 0x829683dc (+1 more) (static_gaps.py)
+"0x82BDC7E8" = { }  # 4 instructions, pointer or built at 0x8296dc30 (+1 more) (static_gaps.py)
+"0x82BDC7F8" = { }  # 4 instructions, pointer or built at 0x829680e8 (+1 more) (static_gaps.py)
+"0x82BDC808" = { }  # 4 instructions, pointer or built at 0x82968324 (+1 more) (static_gaps.py)
+"0x82BDC818" = { }  # 4 instructions, pointer or built at 0x82967b48 (+1 more) (static_gaps.py)
+"0x82BDC828" = { }  # 4 instructions, pointer or built at 0x82bfbb74 (+2 more) (static_gaps.py)
+"0x82BDC838" = { }  # 4 instructions, pointer or built at 0x82bfbbc8 (static_gaps.py)
+"0x82BDC848" = { }  # 4 instructions, pointer or built at 0x82bfbbcc (static_gaps.py)
+"0x82BDC858" = { }  # 4 instructions, pointer or built at 0x8296dba0 (+1 more) (static_gaps.py)
+"0x82BDC868" = { }  # 4 instructions, pointer or built at 0x82968034 (+1 more) (static_gaps.py)
+"0x82BDC878" = { }  # 4 instructions, pointer or built at 0x8296dc5c (+1 more) (static_gaps.py)
+"0x82BDC888" = { }  # 4 instructions, pointer or built at 0x8296837c (+1 more) (static_gaps.py)
+"0x82BDC898" = { }  # 4 instructions, pointer or built at 0x82bfbc4c (static_gaps.py)
+"0x82BDC8A8" = { }  # 4 instructions, pointer or built at 0x82968090 (+2 more) (static_gaps.py)
+"0x82BDC8B8" = { }  # 4 instructions, pointer or built at 0x8296dbd0 (+1 more) (static_gaps.py)
+"0x82BDC8C8" = { }  # 4 instructions, pointer or built at 0x82967db0 (+1 more) (static_gaps.py)
+"0x82BDC8D8" = { }  # 4 instructions, pointer or built at 0x8296dc8c (+1 more) (static_gaps.py)
+"0x82BDC8E8" = { }  # 4 instructions, pointer or built at 0x82968478 (+1 more) (static_gaps.py)
+"0x82C461C0" = { }  # 4 instructions, pointer or built at 0x82c51050 (+1 more) (static_gaps.py)
+"0x82C461D0" = { }  # 4 instructions, pointer or built at 0x82c512b8 (+1 more) (static_gaps.py)
+"0x82C461E0" = { }  # 4 instructions, pointer or built at 0x82c51018 (static_gaps.py)
+"0x82C461F0" = { }  # 4 instructions, pointer or built at 0x82c6d31c (static_gaps.py)
+"0x82C71A58" = { }  # 1 instructions, pointer or built at 0x820a4b14 (static_gaps.py)
+"0x82C7B9C0" = { }  # 2 instructions, pointer or built at 0x820a551c (+2 more) (static_gaps.py)
+"0x82D34CD0" = { }  # 1 instructions, pointer or built at 0x820a1034 (+4 more) (static_gaps.py)
+"0x82E4CDE8" = { }  # 14 instructions, pointer or built at 0x82e55a24 (static_gaps.py)
+"0x82E8CFC0" = { }  # 2 instructions, pointer or built at 0x820c73bc (static_gaps.py)
+"0x82EED830" = { }  # 4 instructions, pointer or built at 0x820ce698 (static_gaps.py)
+"0x82F29A60" = { }  # 3 instructions, pointer or built at 0x820cfc5c (static_gaps.py)
+"0x82F3B978" = { }  # 4 instructions, pointer or built at 0x824ff3cc (+5 more) (static_gaps.py)
+"0x82F3B988" = { }  # 1 instructions, pointer or built at 0x820d1b8c (static_gaps.py)
+"0x82F5FEA0" = { }  # 2 instructions, pointer or built at 0x820d408c (static_gaps.py)
+"0x82F5FEC0" = { }  # 4 instructions, pointer or built at 0x82bf0cf8 (+2 more) (static_gaps.py)
+"0x82FA3E70" = { }  # 6 instructions, pointer or built at 0x8201a7bc (+1 more) (static_gaps.py)
+"0x82FA3EF0" = { }  # 6 instructions, pointer or built at 0x8201a7c4 (+1 more) (static_gaps.py)
+"0x82FA5348" = { }  # 4 instructions, pointer or built at 0x8265536c (+4 more) (static_gaps.py)
+"0x82FA5358" = { }  # 2 instructions, pointer or built at 0x820d7088 (static_gaps.py)
+"0x8302DC30" = { }  # 4 instructions, pointer or built at 0x829601fc (+1 more) (static_gaps.py)
+"0x8302DC40" = { }  # 4 instructions, pointer or built at 0x82961354 (+4 more) (static_gaps.py)
+"0x8302DC50" = { }  # 4 instructions, pointer or built at 0x82655a6c (+3 more) (static_gaps.py)
+"0x8302DC60" = { }  # 1 instructions, pointer or built at 0x820deb2c (static_gaps.py)
+"0x8309EA40" = { }  # 9 instructions, pointer or built at 0x820e7294 (static_gaps.py)
+"0x830FF530" = { }  # 3 instructions, pointer or built at 0x820efa20 (static_gaps.py)
+"0x83134490" = { }  # 6 instructions, pointer or built at 0x820f28c0 (static_gaps.py)
+"0x83134518" = { }  # 1 instructions, pointer or built at 0x820f1b00 (static_gaps.py)
+"0x83134FB8" = { }  # 3 instructions, pointer or built at 0x820f27ec (static_gaps.py)
+"0x83135068" = { }  # 6 instructions, pointer or built at 0x820f2828 (static_gaps.py)
+"0x83139110" = { }  # 1 instructions, pointer or built at 0x820f1544 (static_gaps.py)
+"0x83153AD0" = { }  # 2 instructions, pointer or built at 0x82057330 (+1 more) (static_gaps.py)
+"0x831544E8" = { }  # 18 instructions, pointer or built at 0x820f5264 (static_gaps.py)
+"0x83196B40" = { }  # 1 instructions, pointer or built at 0x820d8004 (+2 more) (static_gaps.py)
+"0x831A1168" = { }  # 18 instructions, pointer or built at 0x820cfc04 (static_gaps.py)
+"0x831A12A0" = { }  # 4 instructions, pointer or built at 0x820f5ad4 (static_gaps.py)
+"0x831A12B0" = { }  # 3 instructions, pointer or built at 0x820f5ba8 (static_gaps.py)
+"0x83203F40" = { }  # 2 instructions, pointer or built at 0x820fcb90 (+4 more) (static_gaps.py)
+"0x83226F10" = { }  # 4 instructions, pointer or built at 0x820fe41c (static_gaps.py)
+"0x83226F20" = { }  # 16 instructions, pointer or built at 0x820fe420 (+1 more) (static_gaps.py)
+"0x8326F910" = { }  # 18 instructions, pointer or built at 0x82102cf8 (static_gaps.py)
+"0x83289460" = { }  # 4 instructions, pointer or built at 0x8268ed14 (+6 more) (static_gaps.py)
+"0x83289470" = { }  # 1 instructions, pointer or built at 0x82104c4c (static_gaps.py)
+"0x832B7118" = { }  # 4 instructions, pointer or built at 0x82104e04 (static_gaps.py)
+"0x832C6100" = { }  # 15 instructions, pointer or built at 0x8204a760 (static_gaps.py)
+"0x832FAF48" = { }  # 12 instructions, pointer or built at 0x833221e8 (static_gaps.py)
+"0x83339218" = { }  # 18 instructions, pointer or built at 0x8210a23c (static_gaps.py)
+"0x83443850" = { }  # 3 instructions, pointer or built at 0x821197f0 (static_gaps.py)
+"0x83485D20" = { }  # 5 instructions, pointer or built at 0x8212155c (static_gaps.py)
+"0x834AE978" = { }  # 18 instructions, pointer or built at 0x82122da8 (+9 more) (static_gaps.py)
+"0x834D2A70" = { }  # 4 instructions, pointer or built at 0x82122fc4 (static_gaps.py)
+"0x834EAC98" = { }  # 4 instructions, pointer or built at 0x8212320c (+1 more) (static_gaps.py)
+"0x836C1D40" = { }  # 3 instructions, pointer or built at 0x836c3610 (+2 more) (static_gaps.py)
+"0x836C1D68" = { }  # 3 instructions, pointer or built at 0x836c3868 (+1 more) (static_gaps.py)
+"0x836C5608" = { }  # 4 instructions, whole gap, ends in bctr (static_gaps.py)
+"0x836C5C50" = { }  # 5 instructions, whole gap, ends in bctr (static_gaps.py)
+"0x836C5C80" = { }  # 6 instructions, whole gap, ends in bctr (static_gaps.py)
+"0x836EA9E0" = { }  # 2 instructions, pointer or built at 0x82182d98 (+4 more) (static_gaps.py)
+"0x836EAA08" = { }  # 2 instructions, pointer or built at 0x82182d9c (+4 more) (static_gaps.py)
+"0x836F6158" = { }  # 2 instructions, pointer or built at 0x821834c0 (static_gaps.py)
+"0x83703F60" = { }  # 2 instructions, pointer or built at 0x82187300 (+1 more) (static_gaps.py)
+"0x83703F70" = { }  # 2 instructions, pointer or built at 0x82187374 (static_gaps.py)
+"0x837058A8" = { }  # 2 instructions, pointer or built at 0x82187314 (+1 more) (static_gaps.py)
+"0x8388D9A0" = { }  # 8 instructions, pointer or built at 0x821d2f50 (static_gaps.py)
+"0x8388D9C0" = { }  # 8 instructions, pointer or built at 0x821d2f54 (static_gaps.py)
+"0x8388D9E0" = { }  # 8 instructions, pointer or built at 0x821d2f58 (static_gaps.py)
+"0x8388DA00" = { }  # 8 instructions, pointer or built at 0x821d2f68 (static_gaps.py)
+"0x8388DA20" = { }  # 8 instructions, pointer or built at 0x821d2f6c (static_gaps.py)
+"0x8388DA40" = { }  # 8 instructions, pointer or built at 0x821d2ef4 (static_gaps.py)
+"0x8388DA60" = { }  # 8 instructions, pointer or built at 0x821d2ef8 (static_gaps.py)
+"0x8388DA80" = { }  # 8 instructions, pointer or built at 0x821d2efc (static_gaps.py)
+"0x838CF0A8" = { }  # 8 instructions, whole gap, ends in b 838D2A30 (static_gaps.py)
+"0x838E0448" = { }  # 3 instructions, whole gap, ends in b 838DFCD8 (static_gaps.py)
+"0x839321C8" = { }  # 28 instructions, whole gap, ends in b 8388B568 (static_gaps.py)
+"0x83952FB0" = { }  # 5 instructions, pointer or built at 0x821dfab0 (+1 more) (static_gaps.py)
+"0x839723B0" = { }  # 2 instructions, whole gap, ends in bctr (static_gaps.py)
+"0x8398D180" = { }  # 4 instructions, whole gap, ends in b 839906D0 (static_gaps.py)
+"0x83B45130" = { }  # 1 instructions, pointer or built at 0x8220c740 (+1 more) (static_gaps.py)
+"0x83C04C70" = { }  # 2 instructions, pointer or built at 0x82219c70 (static_gaps.py)
+"0x83C6BB70" = { }  # 2 instructions, pointer or built at 0x82224404 (+1 more) (static_gaps.py)
+"0x83C6BB78" = { }  # 2 instructions, pointer or built at 0x82224408 (+2 more) (static_gaps.py)
+"0x83CE2EC8" = { }  # 4 instructions, pointer or built at 0x82484b10 (+9 more) (static_gaps.py)
+"0x83CE2EE8" = { }  # 4 instructions, pointer or built at 0x82484b7c (+5 more) (static_gaps.py)
+"0x83D6E470" = { }  # 6 instructions, pointer or built at 0x822334c4 (static_gaps.py)
+"0x83D6E7A0" = { }  # 2 instructions, pointer or built at 0x83d798dc (static_gaps.py)
+"0x83D6E820" = { }  # 3 instructions, pointer or built at 0x83d79968 (static_gaps.py)
+"0x83D6E848" = { }  # 2 instructions, pointer or built at 0x82233514 (static_gaps.py)
+"0x83D6E868" = { }  # 2 instructions, pointer or built at 0x82232f84 (static_gaps.py)
+"0x83D6E880" = { }  # 2 instructions, pointer or built at 0x82233438 (static_gaps.py)
+"0x83D6E898" = { }  # 4 instructions, pointer or built at 0x82bfbc50 (+1 more) (static_gaps.py)
+"0x83D6E8A8" = { }  # 2 instructions, pointer or built at 0x8223343c (static_gaps.py)
+"0x83D6E8C8" = { }  # 4 instructions, pointer or built at 0x826dd18c (+8 more) (static_gaps.py)
+"0x83D6E8D8" = { }  # 1 instructions, pointer or built at 0x822330bc (static_gaps.py)
+"0x83D87910" = { }  # 29 instructions, pointer or built at 0x83d8cba4 (static_gaps.py)
+"0x82AE34B0" = { }  # leaf after an unconditional terminator; tail branch from 0x82AE47E4 (codegen UnresolvedCall, 2026-12-23)
+"0x83A70CF0" = { }  # leaf after an unconditional terminator; tail branch from 0x83A90478 (codegen UnresolvedCall, 2026-12-23)
+"0x82456880" = { }  # leaf after an unconditional terminator; tail branch from 0x82458344 (codegen UnresolvedCall, 2026-12-23)
+"0x82F5F5C8" = { }  # leaf after an unconditional terminator; tail branch from 0x826FDF14 (codegen UnresolvedCall, 2026-12-23)
+"0x823FAD70" = { }  # leaf after an unconditional terminator; tail branch from 0x823FF7D0 (codegen UnresolvedCall, 2026-12-23)
+"0x82346BFC" = { share_registers = true }  # [base 82346B14] 4 instructions, pointer at 0x82240988 (share_registers: r31 from its owner frame, C3)
+"0x83DBCCB8" = { vector_live_in = [92] }  # [base 83D6F788] v92 from the caller (C3, codex-design-c3-vector.md)
+"0x83DCFEB0" = { vector_live_in = [92] }  # [base 83D82980] v92 from the caller (C3, codex-design-c3-vector.md)
+"0x83DD00F0" = { vector_live_in = [92] }  # [base 83D82BC0] v92 from the caller (C3, codex-design-c3-vector.md)
+"0x83DD0510" = { vector_live_in = [92] }  # [base 83D82FE0] v92 from the caller (C3, codex-design-c3-vector.md)
+"0x8365BA30" = { share_registers = true }  # [base 83615650] mfcr before any cr write (read_before_write.py 2026-11-15)
+"0x83683A50" = { share_registers = true }  # [base 8363CE40] mfcr before any cr write (read_before_write.py 2026-11-15)
+"0x837D4998" = { share_registers = true }  # [base 8378D6B0] mfcr before any cr write (read_before_write.py 2026-11-15)
+"0x83810218" = { share_registers = true }  # [base 837C90E8] mfcr before any cr write (read_before_write.py 2026-11-15)
+"0x83810458" = { share_registers = true }  # [base 837C9328] mfcr before any cr write (read_before_write.py 2026-11-15)
+"0x8383CA58" = { share_registers = true }  # [base 837F5C88] mfcr before any cr write (read_before_write.py 2026-11-15)
+"0x82A08458" = { }  # [base 82A029C0] from 0x828F062C (x3)
+"0x82BFDDB0" = { }  # [base 82BF6CD8] from 0x82AE1458
+"0x837B9C28" = { }  # [base 83772748] from 0x83806BC4
+"0x837D6E38" = { }  # [base 8378FC88] from 0x83772B38
+"0x837FA9D8" = { }  # [base 837B37D8] from 0x837727E8
+"0x837FAA48" = { }  # [base 837B3848] from 0x837727B0
+"0x837FAA58" = { }  # [base 837B3858] from 0x83772778. Only one left after the first pass added the 17 above (second run,
+"0x834D9338" = { end = 0x834D9520 }  # [base 83493B70,83493D58] share_registers removed 2026-11-16: the "cr0 read before write" came from a mis-recovered jump table (see [[switch_tables]] 0x83493BAC)
+"0x834D9520" = { end = 0x834D9830 }
+"0x83683A60" = { share_registers = true }  # [base 8363CE50] mfcr before any cr write (read_before_write.py 2026-11-15)
+"0x837FAE08" = { }  # [base 837B3C08] from 0x837C07F8
+"0x83809B38" = { }  # [base 837C26C0] from 0x837872D0
+"0x83824B78" = { }  # [base 837DDC90] from 0x837B3C20
+"0x83824B88" = { }  # [base 837DDCA0] from 0x837B3C30
+"0x83824BE0" = { }  # [base 837DDCF8] from 0x837B3C04
+"0x823ED258" = { }
+"0x823E5280" = { }
+"0x8234BEF8" = { }  # [base 8234BE10] 3 instructions, pointer at 0x82003B68
+"0x8234C7B8" = { }  # [base 8234C6D0] 5 instructions, pointer at 0x82004644 (+1 more)
+"0x8234C7E0" = { }  # [base 8234C6F8] 5 instructions, pointer at 0x82004700 (+1 more)
+"0x82381368" = { }  # [base 823812C0] 8 instructions, built at 0x82351764 (+1 more)
+"0x82381388" = { }  # [base 823812E0] 7 instructions, built at 0x82351768
+"0x82381778" = { }  # [base 82381770] 3 instructions, pointer at 0x82003B28 (+3 more)
+"0x82384000" = { }  # [base 82384190] 7 instructions, pointer at 0x82003B98
+"0x82384068" = { }  # [base 823841F8] 5 instructions, pointer at 0x82003BA8
+"0x82395CE0" = { }  # [base 82395AB8] 8 instructions, pointer at 0x82005540
+"0x82396670" = { }  # [base 82396440] 8 instructions, pointer at 0x820055B0
+"0x82397EF8" = { }  # [base 82397BD8] 14 instructions, pointer at 0x820058EC
+"0x8239E450" = { }  # [base 8239E130] 8 instructions, pointer at 0x82005CE4
+"0x8239E8B0" = { }  # [base 8239E5C8] 8 instructions, pointer at 0x82005D44
+"0x823A06C8" = { }  # [base 823A03E0] 8 instructions, pointer at 0x82005F38
+"0x823B4E68" = { }  # [base 823B4A60] 8 instructions, pointer at 0x82007F24
+"0x823BE1A8" = { }  # [base 823BDE18] 8 instructions, pointer at 0x82008940
+"0x823BE1E8" = { }  # [base 823BDE58] 4 in the gap, then the registered tail sub_823BDE68, pointer at 0x82008950
+"0x823BE208" = { }  # [base 823BDE78] 4 in the gap, then the registered tail sub_823BDE88, pointer at 0x82008954
+"0x823BE228" = { }  # [base 823BDE98] 5 instructions, pointer at 0x82008958
+"0x823CFA68" = { }  # [base 823CF8E0] 8 instructions, pointer at 0x82009200
+"0x823CFF90" = { }  # [base 823CFE08] 8 instructions, pointer at 0x82009238
+"0x823EC070" = { }  # [base 823EBE40] 19 in the gap, then the registered tail sub_823EBE8C, pointer at 0x8200B750 (+1 more)
+"0x823F1A38" = { }  # [base 823F1858] 14 in the gap, then the registered tail sub_823F1890, built at 0x823F3044
+"0x823F1C50" = { }  # [base 823F1A70] 16 in the gap, then the registered tail sub_823F1AB0, built at 0x823F31DC
+"0x823F3180" = { }  # [base 823F3088] 14 in the gap, then the registered tail sub_823F30C0, built at 0x823F4734
+"0x828E2C18" = { }  # [base 828DFDC8] 6 instructions, pointer at 0x82070314
+"0x82957558" = { }  # [base 8294AC08] 2 instructions, pointer at 0x82074CAC
+"0x82957560" = { }  # [base 8294ADB0] 4 instructions, built at 0x829666C0
+"0x82957610" = { }  # [base 8294AE60] 4 instructions, built at 0x829655D8 (+1 more)
+"0x83D857A0" = { }
+"0x829C2D38" = { }
+"0x829B1E60" = { }  # [base 829ACC10] 3 instructions, pointer at 0x8207A3B8 (+1 more)
+"0x829B1F18" = { }  # [base 829ACCC8] 3 instructions, pointer at 0x8207A418 (+1 more)
+"0x829B20C0" = { }  # [base 829ACE98] 8 instructions, pointer at 0x8207A514
+"0x829B20E0" = { }  # [base 829ACEB8] 6 instructions, pointer at 0x8207A530
+"0x829B2138" = { }  # [base 829ACF10] 8 instructions, pointer at 0x8207A544
+"0x829B2158" = { }  # [base 829ACF30] 8 instructions, pointer at 0x8207A570
+"0x829B2178" = { }  # [base 829ACF50] 8 instructions, pointer at 0x8207A574
+"0x829B2198" = { }  # [base 829ACF70] 8 instructions, pointer at 0x8207A5A0
+"0x829B21B8" = { }  # [base 829ACF90] 8 instructions, pointer at 0x8207A5A4
+"0x829B5E70" = { }  # [base 829B0BF0] 8 instructions, pointer at 0x8207A960
+"0x829B5F08" = { }  # [base 829B0C88] 8 instructions, pointer at 0x8207A990
+"0x829B5F28" = { }  # [base 829B0CA8] 6 instructions, pointer at 0x8207A94C (+1 more)
+"0x829B89F0" = { }  # [base 829B3910] 8 instructions, pointer at 0x8207ACDC
+"0x829B8A10" = { }  # [base 829B3930] 3 instructions, pointer at 0x8207ACF4
+"0x829BC7B8" = { }  # [base 829B7B08] 8 instructions, pointer at 0x8207AED8
+"0x829BC7D8" = { }  # [base 829B7B28] 3 instructions, pointer at 0x8207AEF0
+"0x829E5668" = { }  # [base 829DFFA8] 18 instructions, pointer at 0x8207C67C
+"0x82A08448" = { }  # [base 82A029B0] 4 instructions, pointer at 0x82007FAC (+2 more)
+"0x82A1A7C0" = { }  # [base 82A14F00] 18 instructions, pointer at 0x8207FAF4
+"0x82A30BB8" = { }  # [base 82A2B488] 5 instructions, pointer at 0x82083450
+"0x82A30C50" = { }  # [base 82A2B520] 3 instructions, pointer at 0x82082344 (+1 more)
+"0x82A30C90" = { }  # [base 82A2B560] 6 instructions, pointer at 0x82082CC4
+"0x82A43CF8" = { }  # [base 82A3E848] 18 instructions, pointer at 0x82082414
+"0x82A56958" = { }  # [base 82A512E8] 6 instructions, pointer at 0x820843A0
+"0x82A9E1F0" = { }  # [base 82A98428] 2 instructions, pointer at 0x8208886C (+1 more)
+"0x82A9E220" = { }  # [base 82A98458] 2 instructions, pointer at 0x82088888 (+1 more)
+"0x82A9E248" = { }  # [base 82A98480] 2 instructions, pointer at 0x8208882C (+1 more)
+"0x82A9E250" = { }  # [base 82A98488] 2 instructions, pointer at 0x82088830 (+1 more)
+"0x82A9E260" = { }  # [base 82A98498] 2 instructions, pointer at 0x82088844 (+1 more)
+"0x82A9E2B0" = { }  # [base 82A984E8] 2 instructions, pointer at 0x8208885C (+1 more)
+"0x82A9F428" = { }  # [base 82A99568] 1 instructions, pointer at 0x8208744C
+"0x82ACDA10" = { }  # [base 82AC79B8] 2 instructions, built at 0x82AD2374
+"0x82AE9710" = { }  # [base 82AE3650] 2 instructions, pointer at 0x8208D214
+"0x82AE9728" = { }  # [base 82AE3668] 4 instructions, built at 0x8274F318 (+4 more)
+"0x82B32E28" = { }  # [base 82B2C970] 15 instructions, pointer at 0x82091570
+"0x82B4E560" = { }  # [base 82B47EF8] 4 instructions, pointer at 0x820933AC (+94 more)
+"0x82B4EAE8" = { }  # [base 82B48410] 6 instructions, pointer at 0x82093400 (+2 more)
+"0x82BD3E40" = { }  # [base 82BCDE48] 2 instructions, built at 0x82BCF724
+"0x82BDC8F8" = { }  # [base 82BD5E50] 4 instructions, built at 0x82BE9DC8 (+2 more)
+"0x82BDC908" = { }  # [base 82BD5E60] 4 instructions, built at 0x82BF4C04
+"0x82BDC918" = { }  # [base 82BD5E70] 4 instructions, built at 0x82BF4C08
+"0x82BFDC68" = { }  # [base 82BF6B90] 6 instructions, pointer at 0x8209C894
+"0x82C46200" = { }  # [base 82C39478] 4 instructions, built at 0x829604BC (+1 more)
+"0x82C46210" = { }  # [base 82C39488] 4 instructions, built at 0x82C44278 (+1 more)
+"0x82C46220" = { }  # [base 82C39498] 4 instructions, built at 0x82C441EC
+"0x82C46230" = { }  # [base 82C394A8] 4 instructions, built at 0x82C44174
+"0x82C46240" = { }  # [base 82C394B8] 4 instructions, built at 0x82C44198
+"0x82C46250" = { }  # [base 82C394C8] 4 instructions, built at 0x82C441B4
+"0x82C46260" = { }  # [base 82C394D8] 4 instructions, built at 0x82C442E8 (+1 more)
+"0x82C46270" = { }  # [base 82C394E8] 4 instructions, built at 0x82C5E814
+"0x82C46280" = { }  # [base 82C394F8] 4 instructions, built at 0x82C44208 (+1 more)
+"0x82C46290" = { }  # [base 82C39508] 4 instructions, built at 0x82C441D0
+"0x82C64AA0" = { }  # [base 82C564B0] 60 instructions, pointer at 0x820A38B4
+"0x832056F8" = { }  # [base 831CB4F0] 2 instructions, built at 0x831E3FD0
+"0x83205708" = { }  # [base 831CB500] 2 instructions, built at 0x831E3FFC
+"0x832C0C38" = { }  # [base 832860E0] 4 instructions, pointer at 0x820FF33C (+1 more)
+"0x832DEAB8" = { }  # [base 832A3D40] 4 instructions, built at 0x827D8F84 (+1 more)
+"0x83371748" = { }  # [base 833349F0] 11 instructions, built at 0x8334ED2C (+1 more)
+"0x8349CE98" = { }  # [base 8345B4A0] 5 instructions, pointer at 0x8211CA14 (+8 more)
+"0x8349D3D0" = { }  # [base 8345BA50] 2 instructions, pointer at 0x8211DD38 (+1 more)
+"0x834A0140" = { }  # [base 8345E430] 8 instructions, pointer at 0x8211D1D0
+"0x834A24B8" = { }  # [base 83460820] 2 instructions, pointer at 0x8211D2E4
+"0x834A24C0" = { }  # [base 83460828] 2 instructions, pointer at 0x8211D258
+"0x834A25D0" = { }  # [base 83460938] 2 instructions, pointer at 0x8211D29C
+"0x834EACA8" = { }  # [base 834A4F58] 16 instructions, pointer at 0x8211EE0C
+"0x834EF7B8" = { }  # [base 834A9A70] 1 instructions, pointer at 0x82121158
+"0x834F0278" = { }  # [base 834AA4D0] 2 instructions, pointer at 0x821223E8
+"0x834F0280" = { }  # [base 834AA4D8] 2 instructions, pointer at 0x821223F4
+"0x834F0288" = { }  # [base 834AA4E0] 2 instructions, pointer at 0x82122418
+"0x834F02E0" = { }  # [base 834AA538] 12 instructions, pointer at 0x8212242C
+"0x83589340" = { }  # [base 83543330] 8 instructions, pointer at 0x82127CC8
+"0x83589360" = { }  # [base 83543350] 2 instructions, pointer at 0x821286FC
+"0x8359A280" = { }  # [base 83554248] 8 instructions, pointer at 0x82129808
+"0x8359A2A0" = { }  # [base 83554268] 8 instructions, pointer at 0x82129988
+"0x836094E0" = { }  # [base 835C3A30] 8 instructions, pointer at 0x82132128
+"0x83609500" = { }  # [base 835C3A50] 8 instructions, pointer at 0x821322A8
+"0x8361AB10" = { }  # [base 835D5060] 8 instructions, pointer at 0x821337E0
+"0x8361AB30" = { }  # [base 835D5080] 8 instructions, pointer at 0x82133828
+"0x8361AB50" = { }  # [base 835D50A0] 8 instructions, pointer at 0x821338A0
+"0x836C1D90" = { }  # [base 8367B4F0] 5 instructions, built at 0x8367D53C
+"0x836E85B0" = { }  # [base 836A1C48] 2 instructions, pointer at 0x8217C500
+"0x836EA9E8" = { }  # [base 836A4120] 2 instructions, pointer at 0x8217C5B4 (+4 more)
+"0x836EA9F0" = { }  # [base 836A4128] 2 instructions, pointer at 0x8217C5B0 (+4 more)
+"0x836EA9F8" = { }  # [base 836A4130] 2 instructions, pointer at 0x8217C5AC (+4 more)
+"0x836EAA00" = { }  # [base 836A4138] 2 instructions, pointer at 0x8217C5EC
+"0x836EAA10" = { }  # [base 836A4148] 22 instructions, pointer at 0x8217C60C (+2 more)
+"0x836EAA68" = { }  # [base 836A41A0] 2 instructions, pointer at 0x8217C5A0 (+2 more)
+"0x836EFAC0" = { }  # [base 836A9300] 2 instructions, pointer at 0x8217C5C8 (+4 more)
+"0x836EFAC8" = { }  # [base 836A9308] 2 instructions, pointer at 0x8217C95C
+"0x836EFAD8" = { }  # [base 836A9318] 2 instructions, pointer at 0x8217C948 (+1 more)
+"0x836EFAE0" = { }  # [base 836A9320] 2 instructions, pointer at 0x8217C5E8 (+4 more)
+"0x836EFAE8" = { }  # [base 836A9328] 2 instructions, pointer at 0x8217C5BC (+4 more)
+"0x836EFAF0" = { }  # [base 836A9330] 61 instructions, pointer at 0x8217C97C
+"0x836F0E68" = { }  # [base 836AA6D8] 2 instructions, pointer at 0x8217C5C4 (+4 more)
+"0x836F0E70" = { }  # [base 836AA6E0] 2 instructions, pointer at 0x8217CA24
+"0x836F0E80" = { }  # [base 836AA6F0] 2 instructions, pointer at 0x8217C5A8 (+4 more)
+"0x836F0E88" = { }  # [base 836AA6F8] 2 instructions, pointer at 0x8217C940 (+1 more)
+"0x836F0E90" = { }  # [base 836AA700] 2 instructions, pointer at 0x8217C5C0 (+4 more)
+"0x836F0E98" = { }  # [base 836AA708] 2 instructions, pointer at 0x8217C910 (+1 more)
+"0x836F0EA0" = { }  # [base 836AA710] 2 instructions, pointer at 0x8217C5B8 (+4 more)
+"0x836F0EA8" = { }  # [base 836AA718] 63 instructions, pointer at 0x8217CA44
+"0x836F1668" = { }  # [base 836AAE70] 6 instructions, pointer at 0x8217CB04
+"0x836F2290" = { }  # [base 836ABB78] 2 instructions, pointer at 0x8217CA98
+"0x836F2FC8" = { }  # [base 836AC8D0] 2 instructions, pointer at 0x8217CB5C
+"0x836F5EA0" = { }  # [base 836AF848] 11 in the gap, then the registered tail sub_836AF874, pointer at 0x8217CD28
+"0x837058B0" = { }  # [base 836BEFA8] 2 instructions, pointer at 0x82180C3C
+"0x837058C0" = { }  # [base 836BEFB8] 2 instructions, pointer at 0x82180C40 (+1 more)
+"0x837058D0" = { }  # [base 836BEFC8] 2 instructions, pointer at 0x82180B44 (+2 more)
+"0x8375FF18" = { }  # [base 83719AB0] 5 instructions, pointer at 0x821A1660 (+1 more)
+"0x8375FF40" = { }  # [base 83719AD8] 5 instructions, pointer at 0x821A1670 (+1 more)
+"0x837B9638" = { }  # [base 83772158] 8 instructions, pointer at 0x83E337E4 (+3 more)
+"0x837B9658" = { }  # [base 83772178] 10 instructions, pointer at 0x83E337E8 (+3 more)
+"0x837B9680" = { }  # [base 837721A0] 8 instructions, pointer at 0x83E337EC (+3 more)
+"0x837B96A0" = { }  # [base 837721C0] 8 instructions, pointer at 0x83E337F0 (+3 more)
+"0x837B96C0" = { }  # [base 837721E0] 9 instructions, pointer at 0x83E337F4 (+3 more)
+"0x837B96F8" = { }  # [base 83772218] 5 instructions, pointer at 0x83E337FC (+3 more)
+"0x837D6D60" = { }  # [base 8378FBB0] 10 instructions, pointer at 0x83E338D8
+"0x837D6D88" = { }  # [base 8378FBD8] 8 instructions, pointer at 0x83E338D4
+"0x837D6DA8" = { }  # [base 8378FBF8] 9 instructions, pointer at 0x83E338E4
+"0x837D6E28" = { }  # [base 8378FC78] 4 instructions, pointer at 0x83E338FC
+"0x837DC9F8" = { }  # [base 83795830] 8 instructions, pointer at 0x821AA1C0 (+15 more)
+"0x837DCA18" = { }  # [base 83795850] 5 in the gap, then the registered tail sub_83795864, pointer at 0x821AA1C4 (+15 more)
+"0x837EF208" = { }  # [base 837A80F8] 2 instructions, pointer at 0x821AC278 (+3 more)
+"0x837F06B0" = { }  # [base 837A95A0] 3 instructions, pointer at 0x821ADB64
+"0x837F1400" = { }  # [base 837AA2F0] 4 instructions, built at 0x837AA3CC
+"0x837F1410" = { }  # [base 837AA300] 4 instructions, built at 0x837AA3D0
+"0x837F14A0" = { }  # [base 837AA390] 2 instructions, pointer at 0x821AE218 (+13 more)
+"0x83800100" = { }  # [base 837B8EA8] 6 instructions, pointer at 0x821B1D04
+"0x83800118" = { }  # [base 837B8EC0] 6 instructions, pointer at 0x821B1D08
+"0x83800130" = { }  # [base 837B8ED8] 1 instructions, pointer at 0x821B1D0C
+"0x838001F8" = { }  # [base 837B8FA0] 5 instructions, pointer at 0x821B1D7C (+2 more)
+"0x83823830" = { }  # [base 837DC948] 4 instructions, pointer at 0x821AE248 (+1 more)
+"0x83823840" = { }  # [base 837DC958] 4 instructions, pointer at 0x821AE250 (+1 more)
+"0x83823850" = { }  # [base 837DC968] 4 instructions, pointer at 0x821AE24C (+1 more)
+"0x83823860" = { }  # [base 837DC978] 4 instructions, pointer at 0x821AE258 (+1 more)
+"0x8384B500" = { }  # [base 83804720] 11 instructions, pointer at 0x821BF844
+"0x8385AD60" = { }  # [base 83814028] 6 in the gap, then the registered tail sub_83814040, pointer at 0x821C24A8
+"0x83878610" = { }  # [base 838318D8] 6 instructions, pointer at 0x821C6518
+"0x83878628" = { }  # [base 838318F0] 6 instructions, pointer at 0x821C651C
+"0x83878640" = { }  # [base 83831908] 6 instructions, pointer at 0x821C6520
+"0x83878658" = { }  # [base 83831920] 6 instructions, pointer at 0x821C6524
+"0x83878670" = { }  # [base 83831938] 6 instructions, pointer at 0x821C6528
+"0x83878688" = { }  # [base 83831950] 6 instructions, pointer at 0x821C652C
+"0x838786A0" = { }  # [base 83831968] 6 instructions, pointer at 0x821C6530
+"0x838786B8" = { }  # [base 83831980] 6 instructions, pointer at 0x821C6534
+"0x838786D0" = { }  # [base 83831998] 6 instructions, pointer at 0x821C6538
+"0x838786E8" = { }  # [base 838319B0] 2 instructions, pointer at 0x821C653C
+"0x83878AE0" = { }  # [base 83831DA8] 6 instructions, pointer at 0x821C6770
+"0x83878AF8" = { }  # [base 83831DC0] 6 instructions, pointer at 0x821C6774
+"0x83878B10" = { }  # [base 83831DD8] 6 instructions, pointer at 0x821C6778
+"0x83878B28" = { }  # [base 83831DF0] 6 instructions, pointer at 0x821C677C
+"0x83878B40" = { }  # [base 83831E08] 6 instructions, pointer at 0x821C6780
+"0x83878B58" = { }  # [base 83831E20] 6 instructions, pointer at 0x821C6784
+"0x83878B70" = { }  # [base 83831E38] 6 instructions, pointer at 0x821C6788
+"0x83878B88" = { }  # [base 83831E50] 6 instructions, pointer at 0x821C678C
+"0x83878BA0" = { }  # [base 83831E68] 6 instructions, pointer at 0x821C6790
+"0x83878BB8" = { }  # [base 83831E80] 6 instructions, pointer at 0x821C6794
+"0x83878BD0" = { }  # [base 83831E98] 5 instructions, pointer at 0x821C67F0
+"0x8388DAA0" = { }  # [base 83846E48] 8 instructions, pointer at 0x821CC7A0
+"0x8388DAC0" = { }  # [base 83846E68] 8 instructions, pointer at 0x821CC7B0
+"0x8388DAE0" = { }  # [base 83846E88] 8 instructions, pointer at 0x821CC7B4
+"0x8388DB00" = { }  # [base 83846EA8] 8 instructions, pointer at 0x821CC7C0
+"0x8388DB20" = { }  # [base 83846EC8] 8 instructions, pointer at 0x821CC7C4
+"0x8388DB40" = { }  # [base 83846EE8] 8 instructions, pointer at 0x821CC7C8
+"0x8388DB60" = { }  # [base 83846F08] 8 instructions, pointer at 0x821CC7CC
+"0x8388DB80" = { }  # [base 83846F28] 8 instructions, pointer at 0x821CC7DC
+"0x8388DBA0" = { }  # [base 83846F48] 8 instructions, pointer at 0x821CC7E0
+"0x83890D90" = { }  # [base 83849E00] 7 instructions, built at 0x8384B0E0
+"0x83896A00" = { }  # [base 8384FE40] 3 instructions, pointer at 0x821CDA78
+"0x838A47B8" = { }  # [base 8385DA98] 10 instructions, pointer at 0x821CEC10
+"0x838AA0B8" = { }  # [base 83863408] 5 instructions, pointer at 0x821CF9D0
+"0x838B9510" = { }  # [base 838728D8] 4 instructions, pointer at 0x821CD884 (+1 more)
+"0x838C3D88" = { }  # [base 8387CFA8] 2 instructions, pointer at 0x821D1F04
+"0x838C3D90" = { }  # [base 8387CFB0] 2 instructions, pointer at 0x821D1F08
+"0x838C3D98" = { }  # [base 8387CFB8] 3 instructions, pointer at 0x821D1F0C
+"0x838C49E8" = { }  # [base 8387DC08] 4 instructions, pointer at 0x821D2000
+"0x838C49F8" = { }  # [base 8387DC18] 4 instructions, pointer at 0x821D2004
+"0x838C4A08" = { }  # [base 8387DC28] 4 instructions, pointer at 0x821D2008
+"0x838C5318" = { }  # [base 8387E528] 4 instructions, pointer at 0x821D2038
+"0x838C5328" = { }  # [base 8387E538] 4 instructions, pointer at 0x821D203C
+"0x838C5338" = { }  # [base 8387E548] 4 instructions, pointer at 0x821D2040
+"0x8395CAE0" = { }  # [base 83915688] 10 instructions, built at 0x8391587C
+"0x8395CB38" = { }  # [base 839156E0] 6 instructions, built at 0x8391584C
+"0x8395CB50" = { }  # [base 839156F8] 6 instructions, built at 0x83915848
+"0x8395CB68" = { }  # [base 83915710] 6 instructions, built at 0x83915844
+"0x8397F758" = { }  # [base 83938278] 4 instructions, pointer at 0x821E2F9C (+5 more)
+"0x8397F768" = { }  # [base 83938288] 5 instructions, pointer at 0x821E2FA0 (+5 more)
+"0x83A03840" = { }  # [base 839BC2A8] 2 instructions, pointer at 0x8211CC34 (+2 more)
+"0x83B1BD40" = { }  # [base 83AD1350] 5 instructions, pointer at 0x82205CB4
+"0x83B1C9C8" = { }  # [base 83AD1FD8] 2 instructions, pointer at 0x82205E94
+"0x83BB5240" = { }  # [base 83B69F90] 1 instructions, pointer at 0x8220A3D0
+"0x83BC4E80" = { }  # [base 83B79B58] 10 instructions, built at 0x83B9C3C8
+"0x83BC6AE0" = { }  # [base 83B7B7B8] 13 in the gap, then the registered tail sub_83B7B7EC, pointer at 0x82213EEC
+"0x83BD6EC8" = { }  # [base 83B8BBA0] 4 instructions, built at 0x83B8BC44
+"0x83C1B430" = { }  # [base 83BCF4E0] 5 in the gap, then the registered tail sub_83BCF4F4, pointer at 0x8221AA14
+"0x83C1B458" = { }  # [base 83BCF508] 8 instructions, pointer at 0x8221A9F4
+"0x83C1B708" = { }  # [base 83BCF7B8] 2 instructions, pointer at 0x8221AA58
+"0x83C35670" = { }  # [base 83BE9758] 4 instructions, built at 0x83BD0948 (+2 more)
+"0x83D7C0D0" = { }  # [base 83D2E6D0] 4 instructions, pointer at 0x8222CD64
+"0x83D84F40" = { }  # [base 83D37630] 2 instructions, built at 0x83D42168
+"0x83D85378" = { }  # [base 83D37A60] 2 instructions, built at 0x83D4240C
+"0x83D85790" = { }  # [base 83D37E68] 4 instructions, built at 0x83D3F3C8
+"0x83D91E28" = { }  # [base 83D44640] 18 instructions, pointer at 0x8222F33C
+"0x837F1420" = { }  # [base 837AA310] 4 instructions, built at 0x837AA404
+"0x837F1430" = { }  # [base 837AA320] 4 instructions, built at 0x837AA408
+"0x837F1440" = { }  # [base 837AA330] 4 instructions, built at 0x837AA410
+"0x837F1450" = { }  # [base 837AA340] 4 instructions, built at 0x837AA418
+"0x837F1460" = { }  # [base 837AA350] 4 instructions, built at 0x837AA400
+"0x837F1470" = { }  # [base 837AA360] 4 instructions, built at 0x837AA420
+"0x837F1480" = { }  # [base 837AA370] 4 instructions, built at 0x837AA430
+"0x837F1490" = { }  # [base 837AA380] 4 instructions, built at 0x837AA438
+"0x8395CAB8" = { }  # [base 83915660] 10 instructions, built at 0x83915894
+"0x8395CB08" = { }  # [base 839156B0] 6 instructions, built at 0x8391589C
+"0x8395CB20" = { }  # [base 839156C8] 6 instructions, built at 0x839158A4
+
+# FC3's sub_83493B70: same code and byte table here (work/scripts/make_overrides.py), so the same correction.
+[[switch_tables]]
+address = 0x834D9374
+register = 11
+labels = [
+  0x834D94E4,
+  0x834D94E4,
+  0x834D9518,
+  0x834D94C8,
+  0x834D94F0,
+  0x834D94FC,
+  0x834D9518,
+  0x834D950C,
+  0x834D9428,
+  0x834D9378,
+  0x834D9388,
+  0x834D9388,
+  0x834D9518,
+  0x834D93A0,
+  0x834D9380,
+  0x834D9518,
+  0x834D9518,
+  0x834D9518,
+  0x834D9518,
+  0x834D9518,
+  0x834D9518,
+  0x834D9518,
+  0x834D9518,
+  0x834D9408,
+]

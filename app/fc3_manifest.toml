@@ -1,0 +1,22 @@
+# ReXGlue recompilation manifest for FAR CRY 3: BLOOD DRAGON (Xbox 360, retail compilation disc).
+#
+# The project name stays "fc3" on purpose: it is the prefix of the generated code (fc3_recomp.N.cpp, fc3_pch.h) and of
+# every cvar of the F-Cry3-NX code base this tree is built on, so the app sources and all FC3 tooling work unchanged.
+# The manifests of the other two games are kept in app/fc3-reference/ and app/fc4-reference/.
+#
+# The disc's own default.xex is only an installer (title 555308CF). The game is the default.xex inside the STFS package
+# 584113BF/000D0000 on the disc, taken out with scripts/bd_extract_xex.py:
+#   default.xex 12,038,144 B, SHA-256 0f2916c0aaa5b5fc376cd82558f457dbb9c41e583bea16e843d9fa115922e35d,
+#   title 584113BF, media 1F79727E, v0.0.0.2, base 0x82000000, entry 0x82342E38, image 34,144,256 B.
+
+[project]
+name = "fc3"
+sdk_version = "0.10.0"
+game_root = "../assets/game_root"  # relative to app/; holds only default.xex, the data is read from the ISO
+
+[entrypoint]
+file_path = "../assets/game_root/default.xex"
+out_directory_path = "generated/default"
+
+# Processed before this table, so whatever is set here overrides what is included.
+includes = ["overrides.toml", "codegen_flavor.toml"]

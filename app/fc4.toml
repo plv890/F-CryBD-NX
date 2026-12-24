@@ -1,0 +1,221 @@
+# Far Cry 4 on the Switch: SD config for the first bring-up runs (/switch/fc4-nx/fc4.toml - the app reads fc4.toml
+# beside the NRO; internal names stay fc3_*). fc4-switch, 2026-11-23.
+#
+# Base: the accepted F-Cry3-NX 1.0 SD config (TOML 0d761af9, app/fc3-reference/fc3-1.0-release.toml) unchanged, except
+# the keys marked "fc4:" below. Everything else is the engine/SDK-level state FC3 needed (Dunia + same XDK):
+# ds1_oclusion_real=false (overexposure), fc3_dk_fetch_misma_posicion (flat triangles), sync min/max (light culling),
+# fc3_dk_exp_adjust_rgba8 (FXAA edges), nfsmw_nativo_resolver_sin_copia=false (blur streaks), fc3_fix_halfres_depth,
+# GPU untile, 256 MiB resolve cache, fc3_gpu_boost=false. See docs/FC3-CARRYOVER.md for each key.
+# Keys that FC3-only code defined may log "Config: unknown cvar" in the FC4 build: a warning, not an error.
+fc3_dk_water_vs_texture = false  # fc4: FC3 water VS texture binding (FC3 shader); re-check on FC4 water; FC3 1.0 value: true
+fc3_dump_tower_materials = false  # G90: card_upstream branch handles the cropped stencil chain
+fc3_graphics_state_trace = false  # Claude P4 test
+# C3+PGO retained, native scale4/performance knobs retained; graphics compatibility, manual controls.
+fc3_dk_dump_unknown_vs = true  # fc4 first runs: dump unknown VS microcode to build the FC4 shader library; FC3 1.0 value: false
+fc3_histogram_query_guard = true
+input_play_auto_s = 0
+input_play = ""
+# fc3-switch 2026-11-18 DIAGNOSTIC: virtual sys-botbase pad is guest user 1 while the save profile is user 0
+# ("Far Cry 3 requires an active profile"); merge remote pads into player 1 for unattended boot/resume.
+input_merge_pads = true
+# Candidate after full-route correctness and same-binary A/B; NRO f64bde70, DB8.
+# Float min/max depth stays synchronous; known80x44RGBA8 colour copies remain asynchronous.
+# Stack/GPU/readback diagnostics and rejected manual cache OFF. No clock/quality changes.
+fc3_cpu_native_raster = false  # fc4: FC3 guest function sub_835243C0, compiled out (FC3_GAME_FC4); FC3 1.0 value: true
+fc3_dk_escala_3d = 4  # native 1280x720 (owner request 2026-11-16); FSR1 has no effect at native scale
+fc3_dk_fsr1 = true
+fc3_dk_minmax_async_rgba8 = true
+fc3_dk_manual_prefijo = true
+fc3_dk_readback_cpu_profile = false
+fc3_dk_manual_cache = false
+fc3_dk_manual_cache_verify = 0
+# Texture features inherited from verified b3d: GPU untile and unchanged-base reuse, cache256MiB.
+# GPU untile + unchanged-base reuse; resolved cache 256 MiB. No quality or clock changes.
+# FPS journal and CPU timings enabled; readback/shader/stack diagnostics disabled.
+fc3_skip_identical_texture_uploads = false
+fc3_trace_texture_reuploads = false
+fc3_biased_texture_experiment = true
+fc3_light_test = 0  # hacks off
+fc3_dk_fetch_misma_posicion = true
+fc3_dk_resueltas_fijas_kb = 1024
+fc3_dk_resueltas_prioridad = true  # FC3 1.0.1: sampled small resolves evicted last (black hand in caves); engine-level
+fc3_dk_niebla_agua_c72 = false  # FC3 1.1: keyed on FC3 pixel shader 1319 (surfacing haze); off until the FC4 shader is found
+fc3_dk_frame_batch = true  # FC3 1.2: reuse ring preparation for repeated vertex layouts/materials (false = old path)
+fc3_dk_frame_family_period = 0  # DIAGNOSTIC: >0 logs the four costliest VS/PS pairs every N frames
+fc3_dk_lecturas_sincronas_minmax = true
+fc3_dk_exp_adjust_rgba8 = true
+nfsmw_dk_envio_parcial = 32
+nfsmw_nativo_resolver_sin_copia = false
+nfsmw_nativo_frontal_perezoso = false  # G28: immediate front snapshot; lazy copy blacked scene during tag
+fc3_dk_blendindices_normalizados = true
+fc3_extra_vertex_semantics = true
+# G34 DIAGNOSTIC (reversible): MUST stay at TOP LEVEL (before any [table]) — G25/G29/G30 scoped it under
+# [input_p2] so the cvar never received it (no-op). G33 confirmed these 24 REPLACE mask-FF lighting PS of
+# VS 978B328E (tag-only light VOLUMES, vgt 6..282 verts, NOT quads) are the tag-black painter: skipping them
+# gave orange marker + no black. G33's early-return skip HUNG the render thread; the G34 nro instead emits an
+# EMPTY draw (0 vertices, full state/bookkeeping) for each match. Numeros verified vs baseline dslib 05ba9046.
+# G43 DIAGNOSTIC (config-only, reversible): G42 verdict NEGATIVE — owner test still black with the 24 tag
+# volumes drawing and their stencil test off; the pulled 2-tex checkpoint shows the Z540 alias source is
+# NOT zero (tiled raw light/scene content), so stencil-marking loss is not the camera-black painter.
+# G42's checkpoint=true restricted the auto-volcado to 2 textures; G43 sets it false so the 300 s auto
+# dump captures ALL resolved textures WHILE the owner holds a tag => offline lit-vs-tag surface compare
+# (lightA 134EC00A g7, composite 13DC0000 g6, half color 13780000/136A4000) identifies the real painter.
+# Keeps G42 semantics: volumes draw (saltar empty) + scoped stencil-off HACK for the same 24 PS.
+# G44 DIAGNOSTIC (config-only, reversible): the G43 300 s auto dump landed on the TITLE frame (frame 8550 =
+# boot+300 s; the img57/Z540 clear key also fires on the title light pass), so it is a LIT reference only.
+# G44 disables the seconds-based dump and arms the L3+R3 chord with fc3_sonda=true: the agent fires it from
+# sys-botbase while the owner keeps a tagged (black) camp scene => a true tag-frame full resolve dump.
+# Keeps G42/G43 semantics: volumes draw (saltar empty) + scoped stencil-off HACK for the same 24 PS.
+fc3_dk_saltar_ps = ""  # G43: same as G42, volumes rasterize
+fc3_dk_sin_estencil_ps = ""  # fc4: list of FC3 pixel-shader numbers, meaningless for FC4; FC3 1.0 value: "59,153,179,618,746,817,831,1053,1288,1329,1330,1367,1565,1820,1918,1946,2017,2050,2193,2508,2522,2700"
+fc3_dk_estencil_tarjetas = false  # fc4: FC3 z61C/PS179 distant cards only; FC3 1.0 value: true
+fc3_trace_lighting_checkpoint = false  # G92: no checkpoint layers; only per-draw z61C scanlines
+fc3_dump_card_upstream = false  # G92: chain already proven faithful in G90; do NOT re-save those 5 surfaces
+fc3_fix_card_stencil = false  # G87 card fix OFF (baseline black cards for diagnosis)
+# Far Cry 3 settings, read at start.
+
+# Language: auto (the Switch's language), english, japanese, french, german, spanish or italian.
+language = "auto"
+
+# Anti-aliasing: 0 = off, 2 = 2x, 4 = 4x. Smoother edges, more GPU work.
+fc3_msaa = 0
+
+# true: a frame that misses 60 fps is shown as soon as it is ready (50-59 fps) instead of dropping to 30.
+fc3_vsync_relaxed = true
+
+# Face buttons by position, as on an Xbox pad (bottom = A). false = by letter.
+input_xbox_layout = true
+
+# Single Joy-Cons are held sideways, one per player.
+input_joycon_sideways = true
+
+# Button mapping for each player: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+
+# --- P6 bring-up overrides (fc3-switch, TEMPORARY: logging to network/SD and TU5 update mount) ---
+readback_resolve = "some"  # EXPERIMENT run 18: async readback (copy on cache miss); PC: textures OK, D3D12 hang ~170 s
+input_autopress = ""
+switch_profile_report = false  # release: telemetry off
+fc3_gpu_boost = false  # TEMPORARY: let Horizon OC per-title profile own the clocks (our apm requests overrode it?)
+guest_thread_host_stack_mb = 4  # TEMPORARY: 16 MB x ~32 guest threads was ~0.5 GB of the heap
+gamma_render_target_as_unorm16 = false  # EXPERIMENT run 19: 8-bit sRGB RTs, half the RT traffic (gamma not exact)
+log_to_file = false
+log_network = "127.0.0.1:28771"  # This NRO initializes host sockets through network logging.
+update_data_root = "/switch/fc4-nx/update"  # fc4: SD folder of the FC4 title update, if any; FC3 1.0 value: "/switch/fc3-nx/update"
+
+# TEMPORARY run 28 (telemetria.flag beside the NRO): resolved-texture dumps once the intro scene is drawn
+
+switch_profile_stacks = false  # sampler stops all threads each ms and would distort lock waits
+log_level = "info"  # fc4 first runs: telemetry ON (release FC3 had "error"); FC3 1.0 value: "error"
+fc3_guest_lock_spin = 256
+fc3_guest_msr_lockfree = true
+fc3_dk_sesgo_pitch = 960
+fc3_dk_copias_sin_barrera = false
+fc3_dk_copiar_alto_usado = true
+fc3_dk_indices_alineados = false
+fc3_dk_stride0 = false
+fc3_dk_fetch_indice_cero = true
+ds1_oclusion_real = false  # 2026-11-08: answer every occlusion query with 1000 samples, AS THE PC BUILD DOES (not real 360 behaviour). Real counts made FC3 pick HDR scale 16 = overexposure. TODO: why real counts come back ~0
+nfsmw_dk_perfil_gpu_s = 0
+ds1_perfil_pilas = false
+ds1_auto_captura_s = 0  # G49 FINAL: telemetry off (no periodic screen BMP)
+ds1_auto_volcados_max = 0  # G44: the seconds-based dump fired at the TITLE screen twice (boot+300 s), never in-game; chord+sonda instead
+ds1_auto_volcado_primero_s = 300  # G40-AUTOVOLCADO run2: margin for verified menu navigation; black idle stable by then
+ds1_auto_volcado_traza = false  # G40-AUTOVOLCADO: trace off = avoids hangs #6-#8
+
+fc3_dk_fetch_mas_cercano = true
+
+fc3_sesgo_todos_formatos = true
+# G55 DIAGNOSTIC (see-through class: fire/smoke/glow/garland-light + cave curtains). Manual L3+R3 chord (~1 s) dumps the
+# next frame's resolved images (depth Z24S8 + colour, GPU-side copy = safe) and a SCOPED [draws] trace of the half-res
+# depth prepass/fade (z748/750) + particle/prepass VS families. The raw-texture step that hung the console (#6-#8) is
+# gated OFF (fc3_volcado_texturas=false). No background telemetry flood: auto capture/volcado stay 0; the chord is the
+# telemetry. dslib stays G53 (94281f4c). Revert: restore the G49 toml + nro (chord off).
+fc3_volcado_chord = true  # fc4: owner frame dumps, hold L3+R3 1 s -> volcado_NN (two frames)
+fc3_volcado_raw = false  # G93: no raw resolve layers
+fc3_sonda = false  # release: telemetry off
+fc3_volcado_texturas = false  # G55: NO DumpTexture CPU-read of guest memory (the #6-#8 hang source)
+fc3_traza_solo_profundidad = false  # G70 trace: full draws + guest resolves to find the band producer  # G55: scope [draws] to z748/750 + particle/prepass VS families
+fc3_fix_halfres_depth = true  # G58 FIX: half-res particle depth fed from live scene depth (point sample, G65); code default false
+fc3_fix_z540_swap = false  # G56 FIX: z540 particle-depth color->z import swap-free (host linear alias);
+                          # other color_a_z copies keep swap40 (fc3_color_depth_swap40 left unset = true)
+
+fc3_dk_fusion_mosaicos = true  # GPU thread N1 (fixed), for comparability with their numbers
+# --- CPU track 2026-11-13 (C0) ---
+cpu_yield_sites = false  # release: telemetry off
+fc3_lock_spin_stats = false  # release: telemetry off
+switch_profile_cores = false  # release: telemetry off
+fc3_dk_medir_espera_cpu = false  # release: telemetry off
+fc3_tex_ruido_diag = false
+
+switch_profile_fps_csv = false  # release: telemetry off
+
+
+deko3d_compute_queue = true
+fc3_tex_cpu_perfil = false  # release: telemetry off
+fc3_tex_gpu_untile = true
+fc3_tex_gpu_untile_verify = 0
+
+nfsmw_dk_resueltas_mb = 256
+fc3_dk_destinos_mb = 320  # fc4: render/depth targets freed when unused for 2 frames over 320 MB (first console run hung at 1.2 GB of images, 52 different 960x960 targets; logs/fc4-nx-hang-1)
+
+fc3_tex_gpu_reuse_base = true
+fc3_tex_gpu_reuse_base_verify = 0
+
+
+# MANUAL play 2026-11-16 (owner): no route playback; light telemetry (rex_fps.csv, rex_profile.log)
+# perf 2026-11-15 A/B keys
+fc3_dk_tex_cache_fetch = 4096
+fc3_dk_tex_fase_separada = true
+fc3_dk_estado_color_firma = true
+fc3_dk_geometria_rapidas = 65536
+fc3_dk_copia_neon = true
+
+# G70 A/B arm A: neutralize the feed copy barrier bookkeeping + bits contract (feed depth kept)
+fc3_g70_copia_sin_libros = false  # G71: arm A falsified, restore bookkeeping
+fc3_g70_copia_sin_cielo = false
+fc3_g70_copia_sin_vista = false
+fc3_g70_sin_copia = false
+
+# PERF | ring split and yield backoff defaults
+fc3_dk_anillo_partido = 0
+fc3_dk_anillo_verificar = 0
+fc3_dk_anillo_mb = 8
+cpu_yield_backoff_us = 50
+cpu_yield_backoff_after = 64
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
+
+[input_p2]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""

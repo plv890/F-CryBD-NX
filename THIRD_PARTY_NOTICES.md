@@ -13,7 +13,9 @@ own licenses and per-file exceptions. These notices do not relicense any code.
 
 ## Source snapshot and release limitations
 
-The source of this port is not in this repository yet.
+The source of this port is in [its repository](https://github.com/plv890/F-CryBD-NX), as used for the packaged release
+binary, **without** the code and shaders generated from the game, unchanged third-party sources and the PGO profile. A
+rebuild from a clean checkout has not been verified, and no exact-rebuild or complete corresponding-source claim is made.
 
 The release `licenses/` directory contains the license texts identified below.
 Most were copied verbatim from the local dependency checkout or installed

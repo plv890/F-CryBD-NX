@@ -1,6 +1,6 @@
 # F-CryBD-NX
 
-Version v0.1 (pre-release)
+Version 0.1 (early preview)
 
 An unofficial, non-commercial port of the Xbox 360 version of Far Cry 3: Blood Dragon to the Nintendo Switch, made by
 static recompilation with [ReXGlue](https://github.com/rexglue/rexglue-sdk) and drawn with a deko3d renderer. It is not
@@ -16,6 +16,7 @@ It has been run on one console, by its author. Please read the lists below befor
 
 Checked on the console, partly on earlier builds:
 
+- This package, unzipped into a clean folder with only a disc image added: it starts and a new game begins.
 - Starts directly from the disc image, loads a save, and plays the opening and the helicopter ride.
 - The settings menu opens, saves, and the game uses the saved values.
 - Handheld 720p, and 540p with FSR. The frame limiter (30 by default) and unlimited mode.
@@ -25,10 +26,9 @@ Checked on the console, partly on earlier builds:
 
 Not checked yet:
 
-- A long session on this exact build. It was started seven times on the console and reached the game every time, but each run
-  was under a minute. The longest runs were about 20 minutes, on earlier builds.
+- A long session on this exact build. So far it is about five minutes: a new game, the helicopter ride and the first ground
+  section. The longest runs were about 20 minutes, on earlier builds.
 - A full playthrough.
-- Installing this package on a clean SD card folder.
 - Docked mode, including 900p and 1080p.
 - Gyro aiming and rumble.
 - Dynamic resolution in heavy combat.
@@ -55,12 +55,11 @@ clock is not always the best one. Overclocking is at your own risk: it raises he
 
 ## Screenshots
 
-<!-- Put the pictures in media/ and list them here. -->
-Screenshots will be added before the release.
+Screenshots will be added later.
 
 ## Download and install
 
-Download from [F-CryBD-NX Releases](https://github.com/plv890/F-CryBD-NX/releases) (once published).
+Download from [F-CryBD-NX Releases](https://github.com/plv890/F-CryBD-NX/releases).
 Keep the documented `switch/fcbd-nx/` SD paths unchanged.
 
 1. Unzip the release package and copy its `switch` folder to the SD card root.
@@ -82,7 +81,7 @@ sdmc:/switch/fcbd-nx/
 - The loading screen checks `plv890/F-CryBD-NX` releases in the background. If a newer release exists, it shows a notice.
 - Hold **Y** while the loading screen is visible to open the settings menu: graphics, controls, service and diagnostics.
 - The updater checks SHA-256, keeps the previous version as `fcbd.nro.prev`, and does not touch `fcbd.toml` or your saves.
-  Updating through it has not been tested yet, because there is no published release to update from.
+  Installing an update this way has not been tested yet: 0.1 is the first release.
 
 Full installation details: [INSTALL.md](INSTALL.md). Controls and everyday tips: [SWITCH-QUICK-GUIDE.md](SWITCH-QUICK-GUIDE.md).
 Change history: [CHANGELOG.md](CHANGELOG.md).
@@ -98,6 +97,29 @@ Change history: [CHANGELOG.md](CHANGELOG.md).
 
 The game is read from the package inside the "Far Cry 3 - Blood Dragon (USA)" disc image. English, French, German,
 Italian, Russian and Spanish are in it. Other editions are refused at startup. No title update is needed.
+
+## Source code
+
+| Folder | What it is |
+|---|---|
+| `app/` | the port: hooks, configuration, renderer glue |
+| `sdk/` | modified ReXGlue SDK with the Switch layer, the deko3d renderer and the settings menu |
+| `sdk/thirdparty/uam/` | modified shader compiler, see its `PATCHES.md` |
+| `shaders/` | shader translation tools |
+| `patches/`, `mesa/` | changes to third-party code |
+| `tools/` | build and analysis tools |
+
+This is the source the 0.1 release was built from, without what is made from the game. Not included:
+
+- the game, the C++ generated from its executable (`app/generated/`) and its translated shaders: everyone makes them
+  from their own copy (`tools/extract_iso.py`, `tools/codegen.ps1`, `shaders/`);
+- unchanged third-party sources: `tools/fetch_thirdparty.py` fetches those of the SDK; put
+  [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) in `sdk/thirdparty/SPIRV-Cross`;
+- the PGO profile of the release, and two Far Cry 3 files that this build compiles to nothing.
+
+There is no step-by-step build guide yet, and a build from a clean checkout has not been verified. Comments mention
+working notes (`docs/`, `work/`, `logs/`) that are not part of this repository. Internal names keep the `fc3` prefix of
+the code base this port grew from.
 
 ## License and credits
 

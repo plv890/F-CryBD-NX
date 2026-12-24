@@ -1,6 +1,6 @@
 # Changelog - F-CryBD-NX
 
-## v0.1 (pre-release)
+## v0.1
 
 First public build. It has had less testing than the Far Cry 3 and Far Cry 4 ports it is based on.
 
