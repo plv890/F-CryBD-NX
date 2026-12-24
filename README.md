@@ -55,7 +55,16 @@ clock is not always the best one. Overclocking is at your own risk: it raises he
 
 ## Screenshots
 
-Screenshots will be added later.
+Captured on a Nintendo Switch (1280×720), release 0.1. The overlay is Status Monitor.
+
+![Title screen](media/01-title-screen.jpg)
+
+| | |
+|---|---|
+| ![Helicopter ride](media/02-helicopter-ride.jpg) | ![View of the island](media/03-island-view.jpg) |
+| ![Firefight](media/04-firefight.jpg) | ![Base assault](media/05-base-assault.jpg) |
+
+![Explosion](media/06-explosion.jpg)
 
 ## Download and install
 
