@@ -10,7 +10,9 @@ an emulator. Not affiliated with or endorsed by Ubisoft or Nintendo. Far Cry is 
 
 ## What to expect from this preview
 
-It has been run on one console, by its author. Please read this before downloading.
+This port was made in two or three evenings, on top of the work and experience from the Far Cry 3 and Far Cry 4 ports.
+It was playable almost at once, but it has also been tested the least of the three, which is why it stays at version 0.1.
+It has been run on one console, by its author. Please read the lists below before downloading.
 
 Checked on the console, partly on earlier builds:
 

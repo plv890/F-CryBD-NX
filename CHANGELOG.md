@@ -2,7 +2,7 @@
 
 ## v0.1 (pre-release)
 
-First public build.
+First public build. It has had less testing than the Far Cry 3 and Far Cry 4 ports it is based on.
 
 - Runs from the disc image, without unpacking it.
 - deko3d renderer with a prebuilt shader library and shader cache.
