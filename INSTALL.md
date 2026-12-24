@@ -24,7 +24,8 @@ follows the console language (English, French, German, Italian, Russian or Spani
 which takes priority over `fcbd.toml`. Delete `fcbd_menu.toml` to return to the defaults.
 
 The menu can also check GitHub for a new version and install it. It needs a published release to find anything. An update
-replaces `fcbd.nro` and, if it changed, `fcbddk_shaders.dslib`. It does not replace `fcbd.toml` or `shadercache_dksh.bin`.
+replaces `fcbd.nro` and, if they changed, `fcbddk_shaders.dslib` and `shadercache_dksh.bin`: all of them or none. The files it
+replaces are kept as `.prev`, and "Restore previous version" brings them back. It does not touch `fcbd.toml` or your saves.
 
 ## If something goes wrong
 
