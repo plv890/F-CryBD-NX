@@ -12,6 +12,9 @@
 The menu is in English, French, German, Italian, Russian or Spanish, following the console language. Its text has strong
 language, in the style of the game. Values are stored in `fcbd_menu.toml`.
 
+The menu plays the game's main menu theme, read from your disc image. To change this, add these keys to `fcbd.toml`, above
+`[input_p1]`: `fcbd_menu_musica = 60` is the volume (0 turns it off), `fcbd_menu_crt = false` turns the old-TV effect off.
+
 ### Graphics
 
 - **FSR 1.0** and **RCAS sharpness**: upscaling and sharpening when the picture is drawn below screen size.

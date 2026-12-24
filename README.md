@@ -12,7 +12,7 @@ an emulator. Not affiliated with or endorsed by Ubisoft or Nintendo. Far Cry is 
 
 It has been run on one console, by its author. Please read this before downloading.
 
-Checked on the console:
+Checked on the console, on earlier builds:
 
 - Starts directly from the disc image, loads a save, and plays the opening and the helicopter ride.
 - The settings menu opens, saves, and the game uses the saved values.
@@ -21,6 +21,7 @@ Checked on the console:
 
 Not checked yet:
 
+- The menu music, its opening animation and the old-TV effect. They were added after the last run on the console.
 - A full playthrough. The longest runs were about 20 minutes, on earlier builds of the same code.
 - Docked mode, including 900p and 1080p.
 - Gyro aiming and rumble.
