@@ -21,10 +21,14 @@ Checked on the console, partly on earlier builds:
 - Handheld 720p, and 540p with FSR. The frame limiter (30 by default) and unlimited mode.
 - Button pictures follow the Switch layout.
 - The menu music, its opening animation and the old-TV effect.
+- Startup: about 7 to 8 seconds from the loading screen to the first frame of the game, about 2 seconds after closing the menu.
 
 Not checked yet:
 
-- A full playthrough. The longest runs were about 20 minutes, on earlier builds of the same code.
+- A long session on this exact build. It was started seven times on the console and reached the game every time, but each run
+  was under a minute. The longest runs were about 20 minutes, on earlier builds.
+- A full playthrough.
+- Installing this package on a clean SD card folder.
 - Docked mode, including 900p and 1080p.
 - Gyro aiming and rumble.
 - Dynamic resolution in heavy combat.
